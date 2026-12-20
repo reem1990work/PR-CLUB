@@ -32,7 +32,7 @@ export function render(url, base) {
       `<a class="${cls}" href="${path(k)}" ${k === p ? 'aria-current="page"' : ""}>${t(title)}</a>`;
   const arrow = '<span class="arrow" aria-hidden="true">↗</span>',
     cta = (k, s, cls = "") => link(k, t(s) + arrow, "btn " + cls);
-  const logo = link("", '<b dir="ltr">GLOBAL<span>PR CLUB</span></b>', "logo");
+  const logo = link("", '<img src="/logo.svg" width="749" height="486" alt="Global PR Club">', "logo");
   const nav = Object.keys(pages)
     .slice(0, 6)
     .map((k) => link(k))
@@ -49,7 +49,7 @@ export function render(url, base) {
     "Connecting brands, creators, and audiences through strategic PR, influential partnerships, and unforgettable experiences across the UAE, Saudi Arabia, and Iraq.|نجمع العلامات التجارية وصنّاع المحتوى والجمهور عبر علاقات عامة مدروسة وشراكات مؤثرة وتجارب لا تُنسى في الإمارات والسعودية والعراق.",
   );
   const hero = `<section class="hero"><img fetchpriority="high" src="/hero.webp" alt=""><div class="copy"><small>${t("PR & Influencer Marketing Agency|وكالة علاقات عامة وتسويق عبر المؤثرين")}</small>
-<h1>${t("Where Brands<br>Meet <i>Influence.</i>|حيث تلتقي العلامات<br><i>بالتأثير.</i>")}</h1><p>${desc}</p>
+<h1>${t("Where Brands<br>Meet <i>Influence.</i>|حيث تلتقي العلامات<br><i>بالتأثير.</i>").split("<br>").map(line => '<span class="line"><span>' + line + '</span></span>').join(" ")}</h1><p>${desc}</p>
 <div class="actions">${cta("brands", "Work With Us|تعاون معنا")}${cta("join", "Join Our Talent Network|انضم إلى شبكة المواهب", "outline")}</div></div>
 <div class="controls"><a href="#overview"><span>↓</span>${t("Scroll to explore|اكتشف المزيد")}</a><div dir="ltr" class="slides"><output>01</output><div class="track"><div></div></div>03<button aria-label="${t("Previous image|الصورة السابقة")}">←</button><button aria-label="${t("Next image|الصورة التالية")}">→</button></div></div></section>
 <section id="overview">${[
@@ -131,7 +131,7 @@ export function render(url, base) {
         "": "PR Agency Dubai & Influencer Marketing UAE|وكالة علاقات عامة في دبي وتسويق عبر المؤثرين في الإمارات",
       }[p] || title,
     ) + " — GLOBAL PR CLUB";
-  return `<!doctype html><html lang="${lang}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${seo}</title><meta name="description" content="${intro[p] ? t(intro[p]) : desc}"><meta property="og:title" content="${seo}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${base}/hero.webp"><meta property="og:url" content="${base + url}"><link rel="canonical" href="${base + url}">${["en", "ar"].map((l) => `<link rel="alternate" hreflang="${l}" href="${base + url.replace(lang, l)}">`).join("")}<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
-<body class="${p ? "inner" : "home"}"><a class="skip" href="#main">${t("Skip to content|انتقل للمحتوى")}</a><header>${logo}<nav id="menu">${nav}<div class="mobile">${link("brands")}${link("join")}${link("contact")}</div></nav><div class="tools"><div dir="ltr" class="langs">${["en", "ar"].map((l) => `<a href="${url.replace(lang, l)}" lang="${l}" ${l === lang ? 'aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join(" / ")}</div>${cta("contact", pages.contact, "outline")}<button class="mobile" aria-controls="menu" aria-expanded="false" aria-label="${t("Menu|القائمة")}">☰</button></div></header>
+  return `<!doctype html><html lang="${lang}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${seo}</title><meta name="description" content="${intro[p] ? t(intro[p]) : desc}"><meta property="og:title" content="${seo}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${base}/hero.webp"><meta property="og:url" content="${base + url}"><link rel="canonical" href="${base + url}">${["en", "ar"].map((l) => `<link rel="alternate" hreflang="${l}" href="${base + url.replace(lang, l)}">`).join("")}<link rel="preload" href="/readex.woff2" as="font" type="font/woff2" crossorigin>${ar ? "" : '<link rel="preload" href="/vogera.woff2" as="font" type="font/woff2" crossorigin>'}<link rel="stylesheet" href="/style.css"><script defer src="/lenis.min.js"></script><script defer src="/app.js"></script></head>
+<body class="${p ? "inner" : "home"}"><a class="skip" href="#main">${t("Skip to content|انتقل للمحتوى")}</a><header>${logo}<nav id="menu" data-lenis-prevent>${nav}<div class="mobile">${link("brands")}${link("join")}${link("contact")}</div></nav><div class="tools"><div dir="ltr" class="langs">${["en", "ar"].map((l) => `<a href="${url.replace(lang, l)}" lang="${l}" ${l === lang ? 'aria-current="true"' : ""}>${l.toUpperCase()}</a>`).join(" / ")}</div>${cta("contact", pages.contact, "outline")}<button class="mobile" aria-controls="menu" aria-expanded="false" aria-label="${t("Menu|القائمة")}">☰</button></div></header>
 <main id="main">${p ? "<h1>" + title + "</h1>" : ""}${body}</main><footer>${logo}<div>${nav}</div><div>${link("brands")}${link("join")}${link("contact")}${channels}</div></footer></body></html>`;
 }

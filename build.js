@@ -15,12 +15,15 @@ const assets = [
   "3.webp",
   "4.webp",
   "hero.webp",
-  "DM-LICENSE.txt",
-  "Arabic-LICENSE.txt",
+  "logo.svg",
+  "Readex-LICENSE.txt",
+  "Lenis-LICENSE.txt",
+  "lenis.min.js",
   "app.js",
   "style.css",
-  "en.woff2",
-  "ar.woff2",
+  "readex.woff2",
+  "vogera.woff2",
+  "vogera-italic.woff2",
 ];
 for (const file of assets) await copyFile("public/" + file, "dist/" + file);
 const urls = [];
@@ -68,10 +71,7 @@ for (const lang of ["en", "ar"])
         .replace('<button class="btn"', '<button disabled class="btn"');
     await writeFile(dir + "index.html", html);
   }
-await writeFile(
-  "dist/index.html",
-  `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GLOBAL PR CLUB</title><link rel="canonical" href="${site}en/"><script>location.replace((/(?:^|; )lang=ar(?:;|$)/.test(document.cookie)?"ar/":"en/")+location.search+location.hash)</script><a href="en/">English</a> · <a href="ar/" lang="ar">العربية</a></html>`,
-);
+await copyFile("index.html", "dist/index.html");
 await writeFile(
   "dist/sitemap.xml",
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

@@ -27,7 +27,15 @@ all(".slides button").forEach(
   (b, i) =>
     (b.onclick = () => {
       index = (index + (i ? 1 : 2)) % 3;
-      $(".hero img").src = new URL(
+      const photo = $(".hero img");
+      photo.onload = () => {
+        if (motion.matches)
+          photo.animate(
+            [{ opacity: 0.35, scale: 1.035 }, { opacity: 1, scale: 1 }],
+            { duration: 670, easing: "cubic-bezier(.19,1,.22,1)" },
+          );
+      };
+      photo.src = new URL(
         ["hero.webp", "4.webp", "1.webp"][index],
         siteRoot,
       );
@@ -36,15 +44,35 @@ all(".slides button").forEach(
       $(".track div").style.transform = "translateX(" + index * 100 + "%)";
     }),
 );
-if ($("#overview")) {
-  const observer = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) {
-      $("#overview").classList.add("visible");
-      observer.disconnect();
+const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+let scrollEngine, observer;
+function configureMotion() {
+  scrollEngine?.destroy();
+  observer?.disconnect();
+  if (!motion.matches) {
+    all(".revealing").forEach(el => el.classList.remove("revealing"));
+    return;
+  }
+  if (window.Lenis) {
+    scrollEngine = new Lenis({
+      autoRaf: true,
+      lerp: 0.115,
+      anchors: true,
+      prevent: node => node.matches?.("textarea,select"),
+    });
+  }
+  observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      target.classList.add("revealing");
+      target.addEventListener("animationend", () => target.classList.remove("revealing"), { once: true });
     }
   });
-  observer.observe($("#overview"));
+  all(".split img, .gallery img, .folio img, #overview strong").forEach(el => observer.observe(el));
 }
+configureMotion();
+motion.addEventListener("change", configureMotion);
 all("details[name=services]").forEach(
   (d, i) =>
     (d.ontoggle = () => {

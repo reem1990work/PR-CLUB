@@ -63,7 +63,8 @@ try {
           };
         });
         assert.equal(info.width, width, url);
-        assert.ok(info.fonts.includes(lang === "ar" ? "Arabic" : "DM"));
+        assert.ok(info.fonts.includes("Readex"));
+        if (lang === "en") assert.ok(info.fonts.includes("Vogera"));
         for (const href of info.links) assert.ok(routes.has(href), href);
         if (await page.locator("form").count())
           assert.ok(await page.locator("form button").isDisabled());
