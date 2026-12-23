@@ -1,6 +1,6 @@
 import { mkdir, rm, writeFile, copyFile } from "node:fs/promises";
 import { pages, render } from "./view.js";
-const site = new URL("https://reem1990work.github.io/PR-CLUB/");
+const site = new URL("https://globalprclub.com/");
 const backend = process.env.FORM_ORIGIN;
 if (
   backend &&
