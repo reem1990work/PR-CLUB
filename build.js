@@ -1,3 +1,4 @@
+import "./gallery-build.js";
 import { mkdir, rm, writeFile, copyFile } from "node:fs/promises";
 import { pages, render } from "./view.js";
 const site = new URL("https://globalprclub.com/");
@@ -16,6 +17,9 @@ const assets = [
   "4.webp",
   "hero.webp",
   "logo.svg",
+  "favicon.svg",
+  "accordion.css",
+  "accordion.js",
   "Readex-LICENSE.txt",
   "lenis.min.js",
   "Lenis-LICENSE.txt",

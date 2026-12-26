@@ -1,6 +1,6 @@
 # GLOBAL PR CLUB
 
-Run `node build.js` after checkout and after editing source files. Then open the repository's `index.html` with Live Server or serve `dist` directly. Both launch the same 18 generated pages. The build copies `public/entry.html` to `dist/index.html` for language selection. Use `npm start` for the Express app with working submissions.
+Run `npm ci` after checkout, then `node build.js` and after editing source files. Then open the repository's `index.html` with Live Server or serve `dist` directly. Both launch the same 18 generated pages. The build copies `public/entry.html` to `dist/index.html` for language selection. Use `npm start` for the Express app with working submissions.
 
 Edit page markup in `view.js`, bilingual copy in `content.js`, and styles in `public/style.css`.
 
@@ -12,7 +12,7 @@ Use the original ivory, charcoal, champagne, bronze, gold, stone and olive palet
 
 ## GitHub Pages
 
-The public site is https://globalprclub.com/. Push to main or manually run Publish GLOBAL PR CLUB in Actions. The workflow exports all 18 routes with Node, then publishes only dist through GitHub Pages. The export requires no installed packages. Run `npm run build` locally. After installing the test dependencies below, run `npm run test:pages` to test the export under / or `npm run test:pages -- --live` to check the public deployment with forms disabled.
+The public site is https://globalprclub.com/. Push to main or manually run Publish GLOBAL PR CLUB in Actions. The workflow exports all 18 routes with Node, then publishes only dist through GitHub Pages. The export bundles the homepage React Bits accordion with React and GSAP using esbuild. Its source is in src/. Run `npm run build` locally. After installing the test dependencies below, run `npm run test:pages` to test the export under / or `npm run test:pages -- --live` to check the public deployment with forms disabled.
 
 Add new public filenames to the assets list in build.js and reference them from content with a leading slash. Change the site URL in build.js and pages-test.js if the repository moves. The repository is public. Never commit confidential data, draft campaigns, private PDFs or credentials, even in unpublished objects. The public artifact excludes server code, private storage and source content files.
 

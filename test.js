@@ -51,7 +51,7 @@ try {
         }
         if (!k) {
           await page.click(".slides button:last-child");
-          assert.equal(await page.textContent("output"), "02");
+          assert.equal(await page.textContent("output"), "04");
           if (width < 1000) {
             await page.click("button.mobile");
             await page.keyboard.press("Escape");

@@ -53,66 +53,6 @@ function configureScroll() {
 configureScroll();
 motion.addEventListener("change", configureScroll);
 
-const frames = all(".frame");
-if (frames.length) {
-  const reel = $(".reel"),
-    caption = $(".caption a");
-  let active = 0,
-    start;
-  function selectFrame(i) {
-    const next = (i + frames.length) % frames.length;
-    if (next === active) return;
-    const direction = (i > active ? 1 : -1) * (ar ? -1 : 1);
-    active = next;
-    frames.forEach((frame, j) =>
-      frame.setAttribute("aria-pressed", j === active),
-    );
-    caption.hash = "service-" + frames[active].dataset.service;
-    caption.firstElementChild.textContent =
-      frames[active].getAttribute("aria-label");
-    $(".slides output").textContent = String(active + 1).padStart(2, "0");
-    if (motion.matches)
-      caption.animate(
-        [
-          { opacity: 0, transform: "translateX(" + direction * 18 + "px)" },
-          { opacity: 1, transform: "translateX(0)" },
-        ],
-        { duration: 420, easing: "cubic-bezier(.19,1,.22,1)" },
-      );
-  }
-  frames.forEach((frame, i) => {
-    frame.onclick = () => selectFrame(i);
-    frame.onkeydown = (e) => {
-      if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
-      e.preventDefault();
-      selectFrame(i + (e.key === "ArrowRight" ? 1 : -1) * (ar ? -1 : 1));
-      frames[active].focus({ preventScroll: true });
-    };
-  });
-  all(".slides button").forEach(
-    (button, i) => (button.onclick = () => selectFrame(active + (i ? 1 : -1))),
-  );
-  reel.addEventListener(
-    "touchstart",
-    (e) => {
-      start = e.touches.length === 1 ? e.touches[0] : null;
-    },
-    { passive: true },
-  );
-  reel.addEventListener(
-    "touchend",
-    (e) => {
-      if (!start) return;
-      const dx = start.clientX - e.changedTouches[0].clientX,
-        dy = start.clientY - e.changedTouches[0].clientY;
-      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4)
-        selectFrame(active + Math.sign(dx) * (ar ? -1 : 1));
-      start = null;
-    },
-    { passive: true },
-  );
-}
-
 // Reveal the sequence once, when the reader reaches the section.
 const chapters = all(
   ".method ol, .gallery article, .directory article, .split, .geography, .closing",
@@ -329,3 +269,23 @@ if (services.length) {
   });
   syncIndex();
 }
+
+/* Reveal the header on a change in reading direction. */
+const header = $("header");
+let lastY = scrollY;
+addEventListener(
+  "scroll",
+  () => {
+    const y = Math.max(0, scrollY);
+    if (y > header.offsetHeight && Math.abs(y - lastY) < 5) return;
+    header.classList.toggle(
+      "away",
+      y > lastY &&
+        y > header.offsetHeight &&
+        !header.classList.contains("open"),
+    );
+    lastY = y;
+  },
+  { passive: true },
+);
+header.addEventListener("focusin", () => header.classList.remove("away"));

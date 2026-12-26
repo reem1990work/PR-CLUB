@@ -65,6 +65,8 @@ export function render(url, base, online = true) {
     "We connect brands with creators and the press across the UAE, Saudi Arabia and Iraq through PR campaigns, partnerships and live events.|نربط العلامات التجارية بصنّاع المحتوى والإعلام في الإمارات والسعودية والعراق عبر حملات العلاقات العامة والشراكات والفعاليات.",
   );
   const features = [
+    [4, 2, "Event planning|تخطيط الفعاليات"],
+    ["hero", 1, "Influencer marketing|التسويق عبر المؤثرين"],
     [2, 3, "Influencer coverage|تغطية المؤثرين"],
     [3, 4, "Talent relations|علاقات المواهب"],
     [1, 0, "Brand communications|اتصال العلامات التجارية"],
@@ -73,17 +75,12 @@ export function render(url, base, online = true) {
   <h1 dir="ltr" class="mast"><span>GLOBAL PR CLUB</span></h1>
   <div class="spread">
     <div class="lead">
-      <a class="places" href="#markets">${t("UAE &nbsp; / &nbsp; Saudi Arabia &nbsp; / &nbsp; Iraq|الإمارات &nbsp; / &nbsp; السعودية &nbsp; / &nbsp; العراق")}</a>
       <div><h2>${t("Public relations &amp; influencer marketing|العلاقات العامة والتسويق عبر المؤثرين")}</h2>
-      <p>${t("We bring brands, creators and the press together through campaigns and live events across three regional markets.|نجمع العلامات التجارية وصنّاع المحتوى والإعلام من خلال الحملات والفعاليات في ثلاثة أسواق بالمنطقة.")}</p></div>
-      <div class="actions">${cta("brands", "Work with us|تعاون معنا")}${cta("join", "Join our talent network|انضم إلى شبكة المواهب", "text")}</div>
+      <p>${t("Campaigns and live events across the UAE, Saudi Arabia and Iraq.|حملات وفعاليات في الإمارات والسعودية والعراق.")}</p></div>
+      <div class="actions">${cta("brands", "Work with us|تعاون معنا")}${cta("join", "Join as talent|انضم إلى الشبكة", "text")}</div>
     </div>
-    <div class="edition">
-      <div class="reel" role="group" aria-label="${t("Featured services|خدمات مختارة")}">
-        ${features.map(([image, service, title], i) => `<button class="frame" data-service="${service}" aria-label="${t(title)}" aria-pressed="${i === 0}"><img src="/${image}.webp" alt="" width="621" height="621" ${i ? "" : 'fetchpriority="high"'}><span aria-hidden="true">0${i + 1}</span></button>`).join("")}
-      </div>
-      <div class="caption"><a href="${path("services")}#service-${features[0][1]}"><span>${t(features[0][2])}</span>${arrow}</a>
-      <div class="slides"><output aria-live="polite">01</output><span> / 0${features.length}</span><button aria-label="${t("Previous image|الصورة السابقة")}">←</button><button aria-label="${t("Next image|الصورة التالية")}">→</button></div></div>
+    <div class="edition" id="featured">
+       ${features.map(([image, service, title], i) => `<a href="${path("services")}#service-${service}" data-service="${service}"><img src="/${image}.webp" alt="${t(title)}" ${i === 2 ? 'fetchpriority="high"' : ""}></a>`).join("")}
     </div>
   </div>
   </section><section id="overview">
@@ -228,9 +225,14 @@ ${cta("talent", "Explore the talent network|استكشف شبكة المواهب
         "": "PR Agency Dubai & Influencer Marketing UAE|وكالة علاقات عامة في دبي وتسويق عبر المؤثرين في الإمارات",
       }[p] || title,
     ) + " — GLOBAL PR CLUB";
-  const html = `<!doctype html><html lang="${lang}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${seo}</title><meta name="description" content="${intro[p] ? t(intro[p]) : desc}"><meta property="og:title" content="${seo}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${base}/hero.webp"><meta property="og:url" content="${base + url}"><link rel="canonical" href="${base + url}">${["en", "ar"].map((l) => `<link rel="alternate" hreflang="${l}" href="${base + url.replace(lang, l)}">`).join("")}<link rel="preload" href="/readex.woff2" as="font" type="font/woff2" crossorigin>${!p || !ar ? '<link rel="preload" href="/vogera.woff2" as="font" type="font/woff2" crossorigin>' : ""}<link rel="stylesheet" href="/system.css"><link rel="stylesheet" href="/style.css"><script defer src="/lenis.min.js"></script><script defer src="/app.js"></script></head>
-<body class="${p ? "inner" : "home"}"><a class="skip" href="#main">${t("Skip to content|انتقل للمحتوى")}</a><header>${logo}<nav id="menu" data-lenis-prevent>${nav}<div class="mobile">${link("brands")}${link("join")}${link("contact")}</div></nav><div class="tools"><div dir="ltr" class="langs">${["en", "ar"].map((l) => `<a href="${url.replace(lang, l)}" lang="${l}" ${l === lang ? 'aria-current="true"' : ""}>${l === "ar" ? "العربية" : "EN"}</a>`).join(" / ")}</div>${cta("contact", pages.contact, "outline")}<button class="mobile" aria-controls="menu" aria-expanded="false" aria-label="${t("Menu|القائمة")}">☰</button></div></header>
-<main id="main">${p ? "<h1>" + title + "</h1>" : ""}${body}</main><footer><div>${logo}<span>${t("UAE · Saudi Arabia · Iraq|الإمارات · السعودية · العراق")}</span></div><div>${nav}</div><div>${link("brands")}${link("join")}${link("contact")}${channels}</div></footer></body></html>`;
+  const html = `<!doctype html><html lang="${lang}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${seo}</title><meta name="description" content="${intro[p] ? t(intro[p]) : desc}"><meta property="og:title" content="${seo}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${base}/hero.webp"><meta property="og:url" content="${base + url}"><link rel="canonical" href="${base + url}">${["en", "ar"].map((l) => `<link rel="alternate" hreflang="${l}" href="${base + url.replace(lang, l)}">`).join("")}<link rel="preload" href="/readex.woff2" as="font" type="font/woff2" crossorigin>${!p || !ar ? '<link rel="preload" href="/vogera.woff2" as="font" type="font/woff2" crossorigin>' : ""}<link rel="stylesheet" href="/system.css"><link rel="stylesheet" href="/style.css"><script defer src="/lenis.min.js"></script><script defer src="/app.js"></script><link rel="icon" type="image/svg+xml" href="/favicon.svg">${p ? "" : '<link rel="stylesheet" href="/accordion.css"><script defer src="/accordion.js"></script>'}</head>
+<body id="top" class="${p ? "inner" : "home"}"><a class="skip" href="#main">${t("Skip to content|انتقل للمحتوى")}</a><header>${logo}<nav id="menu" data-lenis-prevent>${nav}<div class="mobile">${link("brands")}${link("join")}${link("contact")}</div></nav><div class="tools"><div dir="ltr" class="langs">${["en", "ar"].map((l) => `<a href="${url.replace(lang, l)}" lang="${l}" ${l === lang ? 'aria-current="true"' : ""}>${l === "ar" ? "العربية" : "EN"}</a>`).join(" / ")}</div>${cta("contact", pages.contact, "outline")}<button class="mobile" aria-controls="menu" aria-expanded="false" aria-label="${t("Menu|القائمة")}">☰</button></div></header>
+<main id="main">${p ? "<h1>" + title + "</h1>" : ""}${body}</main><footer><div class="foot-links">
+  <div><h2>${t("Explore|استكشف")}</h2>${link("")}${link("about")}${link("portfolio")}</div>
+  <div><h2>${t("Expertise|خبراتنا")}</h2>${link("services")}${link("talent")}${link("events")}</div>
+  <div><h2>${t("Work with us|تعاون معنا")}</h2>${link("brands")}${link("join")}</div>
+  <div><h2>${t("Connect|تواصل معنا")}</h2>${link("contact")}${channels}</div>
+  </div><div class="foot-base">${logo}<span>${t("UAE · Saudi Arabia · Iraq|الإمارات · السعودية · العراق")}</span><bdi dir="ltr">© ${new Date().getFullYear()} Global PR Club</bdi><a href="#top">${t("Back to top|العودة للأعلى")} ↑</a></div></footer></body></html>`;
   // Keep the final pair together in prose, including on small screens.
   return html.replace(
     /<p>([^<>]+)<\/p>/g,

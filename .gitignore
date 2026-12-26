@@ -5,3 +5,6 @@ private
 
 dist/
 .env.*
+
+/public/accordion.js
+/public/accordion.css

@@ -1,3 +1,4 @@
+import "./gallery-build.js";
 import express from "express";
 import helmet from "helmet";
 import multer from "multer";

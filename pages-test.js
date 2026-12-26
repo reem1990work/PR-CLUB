@@ -98,11 +98,11 @@ try {
               "/tmp/pr-" + (live ? "live" : "local") + width + lang + ".png",
           });
           await page.click(".slides button:last-child");
-          const selected = page.locator('.frame[aria-pressed="true"]');
+          const selected = page.locator(".ag-panel--active");
           assert.equal(await selected.getAttribute("data-service"), "4");
           await selected.locator("img").evaluate((i) => i.decode());
           assert.equal(
-            await page.locator(".caption a").evaluate((a) => a.href),
+            await selected.evaluate((a) => a.href),
             url + "services/#service-4",
           );
           await selected.press(lang === "ar" ? "ArrowLeft" : "ArrowRight");
