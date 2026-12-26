@@ -23,6 +23,8 @@ const assets = [
   "system.css",
   "style.css",
   "readex.woff2",
+  "vogera.woff2",
+  "vogera-italic.woff2",
 ];
 for (const file of assets) await copyFile("public/" + file, "dist/" + file);
 const urls = [];

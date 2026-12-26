@@ -1,12 +1,12 @@
-﻿/* Brand primitives. Espresso and gold come from logo.svg. */
+/* Original Global PR Club palette */
 :root {
-  --espresso: #302416;
+  --charcoal: #1d1c19;
   --gold: #96794e;
-  --garnet: #682537;
-  --ivory: #faf8f3;
-  --linen: #ece5d9;
-  --taupe: #685c50;
-  --sand: #cec1ae;
+  --bronze: #69563d;
+  --ivory: #faf7ef;
+  --champagne: #ded5c6;
+  --olive: #555b4b;
+  --stone: #b9ad98;
   --s1: 0.25rem;
   --s2: 0.5rem;
   --s3: 0.75rem;
@@ -20,14 +20,15 @@
 
   /* Roles and reading sizes */
   --paper: var(--ivory);
-  --ink: var(--espresso);
-  --muted: var(--taupe);
-  --action: var(--garnet);
+  --ink: var(--charcoal);
+  --muted: var(--olive);
+  --action: var(--bronze);
   --accent: var(--gold);
-  --rule: var(--sand);
-  --surface: var(--linen);
+  --rule: var(--stone);
+  --surface: var(--champagne);
   --body: Readex, sans-serif;
-  --display: Georgia, "Times New Roman", serif;
+  --latin: Vogera, serif;
+  --display: var(--latin);
   --type-label: 0.8125rem;
   --type-ui: 0.875rem;
   --type-body: 1rem;
@@ -49,7 +50,7 @@
   --g: max(var(--s4), 4.2vw, (100vw - 1640px)/2);
   --section: clamp(var(--s7), 7vw, var(--s10));
   --block: clamp(var(--s6), 4vw, var(--s8));
-  --logo-width: clamp(7.5rem, 9vw, 9rem);
+  --logo-width: clamp(6rem, 7.5vw, 7rem);
   --header-height: calc(var(--logo-width) * 486 / 749 + var(--s4));
   --button-height: 3.25rem;
   --touch: 2.75rem;
@@ -63,13 +64,13 @@
 @media (max-width: 900px) {
   :root {
     --columns: 8;
-    --logo-width: 7rem;
+    --logo-width: 5.75rem;
   }
 }
 @media (max-width: 700px) {
   :root {
     --columns: 4;
-    --logo-width: clamp(6rem, 27vw, 7rem);
+    --logo-width: clamp(5rem, 22vw, 5.75rem);
     --button-height: 3rem;
     --type-feature: clamp(2rem, 9.5vw, 3rem);
     --type-page: clamp(2.25rem, 10vw, 4rem);

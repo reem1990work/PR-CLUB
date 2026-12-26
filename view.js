@@ -70,9 +70,7 @@ export function render(url, base, online = true) {
     [1, 0, "Brand communications|اتصال العلامات التجارية"],
   ];
   const hero = `<section class="hero">
-  <h1 dir="ltr" aria-label="Global PR Club" class="mast"><svg viewBox="0 0 1200 155" aria-hidden="true">
-    <text x="-4" y="134" textLength="1204" lengthAdjust="spacingAndGlyphs">GLOBAL PR CLUB</text>
-  </svg></h1>
+  <h1 dir="ltr" class="mast"><span>GLOBAL PR CLUB</span></h1>
   <div class="spread">
     <div class="lead">
       <a class="places" href="#markets">${t("UAE &nbsp; / &nbsp; Saudi Arabia &nbsp; / &nbsp; Iraq|الإمارات &nbsp; / &nbsp; السعودية &nbsp; / &nbsp; العراق")}</a>
@@ -230,7 +228,7 @@ ${cta("talent", "Explore the talent network|استكشف شبكة المواهب
         "": "PR Agency Dubai & Influencer Marketing UAE|وكالة علاقات عامة في دبي وتسويق عبر المؤثرين في الإمارات",
       }[p] || title,
     ) + " — GLOBAL PR CLUB";
-  const html = `<!doctype html><html lang="${lang}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${seo}</title><meta name="description" content="${intro[p] ? t(intro[p]) : desc}"><meta property="og:title" content="${seo}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${base}/hero.webp"><meta property="og:url" content="${base + url}"><link rel="canonical" href="${base + url}">${["en", "ar"].map((l) => `<link rel="alternate" hreflang="${l}" href="${base + url.replace(lang, l)}">`).join("")}<link rel="preload" href="/readex.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/system.css"><link rel="stylesheet" href="/style.css"><script defer src="/lenis.min.js"></script><script defer src="/app.js"></script></head>
+  const html = `<!doctype html><html lang="${lang}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${seo}</title><meta name="description" content="${intro[p] ? t(intro[p]) : desc}"><meta property="og:title" content="${seo}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${base}/hero.webp"><meta property="og:url" content="${base + url}"><link rel="canonical" href="${base + url}">${["en", "ar"].map((l) => `<link rel="alternate" hreflang="${l}" href="${base + url.replace(lang, l)}">`).join("")}<link rel="preload" href="/readex.woff2" as="font" type="font/woff2" crossorigin>${!p || !ar ? '<link rel="preload" href="/vogera.woff2" as="font" type="font/woff2" crossorigin>' : ""}<link rel="stylesheet" href="/system.css"><link rel="stylesheet" href="/style.css"><script defer src="/lenis.min.js"></script><script defer src="/app.js"></script></head>
 <body class="${p ? "inner" : "home"}"><a class="skip" href="#main">${t("Skip to content|انتقل للمحتوى")}</a><header>${logo}<nav id="menu" data-lenis-prevent>${nav}<div class="mobile">${link("brands")}${link("join")}${link("contact")}</div></nav><div class="tools"><div dir="ltr" class="langs">${["en", "ar"].map((l) => `<a href="${url.replace(lang, l)}" lang="${l}" ${l === lang ? 'aria-current="true"' : ""}>${l === "ar" ? "العربية" : "EN"}</a>`).join(" / ")}</div>${cta("contact", pages.contact, "outline")}<button class="mobile" aria-controls="menu" aria-expanded="false" aria-label="${t("Menu|القائمة")}">☰</button></div></header>
 <main id="main">${p ? "<h1>" + title + "</h1>" : ""}${body}</main><footer><div>${logo}<span>${t("UAE · Saudi Arabia · Iraq|الإمارات · السعودية · العراق")}</span></div><div>${nav}</div><div>${link("brands")}${link("join")}${link("contact")}${channels}</div></footer></body></html>`;
   // Keep the final pair together in prose, including on small screens.

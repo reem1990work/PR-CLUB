@@ -68,6 +68,16 @@ try {
         });
         assert.equal(info.width, width, url);
         assert.ok(info.fonts.includes("Readex"));
+        if (lang === "en") assert.ok(info.fonts.includes("Vogera"), url);
+        if (width > 700 && (await page.locator("#events").count())) {
+          const tops = await page
+            .locator(".gallery img")
+            .evaluateAll((images) =>
+              images.map((image) => image.getBoundingClientRect().top),
+            );
+          for (let i = 1; i < tops.length; i += 2)
+            assert.equal(tops[i], tops[i - 1], url);
+        }
         assert.ok((await page.locator("h1").count()) === 1);
         for (const href of info.links) assert.ok(routes.has(href), href);
         if (/\/(brands|join|contact)\/$/.test(url)) {

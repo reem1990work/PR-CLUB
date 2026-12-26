@@ -8,7 +8,7 @@ Edit page markup in `view.js`, bilingual copy in `content.js`, and styles in `pu
 
 Use public/system.css for palette, spacing, type, grid and motion values. The page inset and gutters align the masthead, content and footer. The desktop grid has 12 columns, with a 4/8 hero split and a 5/1/6 editorial split. The tablet grid uses eight columns at 900px and below. Phones use four at 700px and below. Keep the logo at its native 749 by 486 ratio. Header height follows the logo width with one rem of total vertical clearance.
 
-Use espresso and gold from the logo, ivory for the reading surface, and garnet for actions and selections. Keep the final two words of prose together. Check both languages when changing copy. Lenis smooths wheel input while touch scrolling remains native. Reduced motion disables Lenis and the entrance sequences.
+Use the original ivory, charcoal, champagne, bronze, gold, stone and olive palette. Use Vogera for Latin display type and Readex for Arabic and body copy. Keep the final two words of prose together. Check both languages when changing copy. Lenis smooths wheel input while touch scrolling remains native. Reduced motion disables Lenis and the entrance sequences.
 
 ## GitHub Pages
 

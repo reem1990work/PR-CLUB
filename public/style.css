@@ -1,4 +1,15 @@
 @font-face {
+  font-family: Vogera;
+  src: url(./vogera.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Vogera;
+  font-style: italic;
+  src: url(./vogera-italic.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
   font-family: Readex;
   src: url(./readex.woff2) format("woff2");
   font-weight: 300 700;
@@ -279,17 +290,12 @@ details a {
   padding: 15px 0;
   border-top: 1px solid #0002;
 }
-.gallery article:nth-child(even) {
-  margin-top: var(--block);
-}
-.gallery img {
-  aspect-ratio: 1.25;
-}
+
 .inner h1 {
   padding: var(--block) var(--g);
   border-bottom: 1px solid var(--rule);
   font-size: var(--type-page);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.015em;
 }
 .pad > p {
   font-size: var(--type-intro);
@@ -440,9 +446,6 @@ footer div {
     font-size: var(--type-label);
     gap: var(--s6) var(--s3);
     padding: var(--block) var(--g);
-  }
-  .gallery article:nth-child(even) {
-    margin-top: 0;
   }
 
   footer {
@@ -702,14 +705,56 @@ select:has(option:checked:not([value=""])) {
 .cards p {
   margin: 10px 0;
 }
+
+.home #events {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--s6) var(--gutter);
+}
+.home #events h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 4.5rem);
+}
+.home #events .btn {
+  grid-area: 1/2;
+  margin: 0;
+  justify-self: end;
+}
+.gallery {
+  grid-column: 1/-1;
+  row-gap: var(--block);
+}
+.gallery h3 {
+  font-size: var(--type-item);
+  margin: var(--s5) 0 var(--s2);
+  letter-spacing: -0.012em;
+}
+.gallery p {
+  margin: 0;
+  font-size: clamp(1rem, 1.18vw, 1.25rem);
+  max-width: 48ch;
+}
 .gallery img {
   height: auto;
+  aspect-ratio: 4/3;
+  object-position: 50% 50%;
 }
-.inner .gallery article:nth-child(odd) img {
-  aspect-ratio: 3/2;
-}
-.inner .gallery article:nth-child(even) img {
-  aspect-ratio: 4/5;
+@media (max-width: 700px) {
+  .home #events {
+    grid-template-columns: 1fr;
+    gap: var(--s5);
+  }
+  .home #events .btn {
+    grid-area: auto;
+    justify-self: start;
+  }
+  .gallery h3 {
+    margin-top: var(--s4);
+  }
+  .gallery img {
+    aspect-ratio: 5/4;
+  }
 }
 .markets {
   border-top: 1px solid var(--rule);
@@ -749,9 +794,7 @@ details a:hover {
   .filters {
     align-items: end;
   }
-  .gallery article:nth-child(even) {
-    margin-top: 0;
-  }
+
   footer div {
     max-width: 100%;
   }
@@ -874,17 +917,16 @@ nav a[aria-current]:after,
   margin: 0;
   line-height: 1;
 }
-.mast svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
+.mast {
+  container-type: inline-size;
 }
-.mast text {
-  font:
-    normal 164px "Times New Roman",
-    serif;
-  letter-spacing: -0.052em;
-  fill: var(--ink);
+.mast span {
+  display: block;
+  font: 400 11.85cqi/1.14 var(--latin);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  text-align: center;
+  padding-block: 0.08em;
 }
 .spread {
   display: grid;
@@ -913,9 +955,9 @@ nav a[aria-current]:after,
   font-weight: 500;
 }
 .lead h2 {
-  font-size: var(--type-feature);
-  line-height: 1.01;
-  letter-spacing: -0.049em;
+  font-size: clamp(1.5rem, 2.6vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
   margin: 0;
 }
 .lead p {
@@ -1034,7 +1076,7 @@ nav a[aria-current]:after,
 }
 #overview strong {
   font-size: clamp(48px, 6vw, 104px);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.012em;
   color: var(--action);
 }
 .dark {
@@ -1068,9 +1110,7 @@ details[open] summary {
   transform-origin: right;
 }
 .method li:before {
-  font:
-    italic clamp(35px, 4vw, 72px) Georgia,
-    serif;
+  font: italic clamp(35px, 4vw, 72px) var(--latin);
 }
 .directory article {
   scroll-margin: var(--s6);
@@ -1112,7 +1152,7 @@ details[open] summary {
     justify-self: end;
   }
   .lead h2 {
-    font-size: 5.5vw;
+    font-size: 4.7vw;
   }
   .lead p {
     max-width: 48ch;
@@ -1139,7 +1179,7 @@ details[open] summary {
     gap: 6px;
   }
   .lead h2 {
-    font-size: var(--type-feature);
+    font-size: clamp(1.6rem, 8vw, 3rem);
   }
   .lead h2:lang(ar) {
     font-size: var(--type-feature);
@@ -1202,7 +1242,7 @@ details[open] summary {
   .mast {
     overflow: clip;
   }
-  .mast svg {
+  .mast span {
     animation: print-in 0.85s var(--ease) backwards;
   }
   .frame,
@@ -1341,7 +1381,7 @@ details[open] summary {
 .service-copy h2 {
   margin-bottom: var(--s5);
   font-size: var(--type-section);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.015em;
 }
 .service-copy h2:lang(ar) {
   letter-spacing: 0;
@@ -1354,7 +1394,7 @@ details[open] summary {
   color: var(--action);
 }
 footer .logo {
-  width: calc(var(--logo-width) * 1.25);
+  width: calc(var(--logo-width) * 1.1);
 }
 @media (min-width: 901px) {
   footer,
