@@ -16,6 +16,18 @@ menu.onclick = () => {
   menu.textContent = open ? "×" : "☰";
   if (open) $("nav a").focus();
 };
+function dismissMenu(event) {
+  if (
+    menu.getAttribute("aria-expanded") === "true" &&
+    !event.target.closest("header")
+  )
+    menu.click();
+}
+document.addEventListener("focusin", dismissMenu);
+document.addEventListener("click", dismissMenu);
+matchMedia("(max-width: 1100px)").addEventListener("change", () => {
+  if ($("header.open")) menu.click();
+});
 document.onkeydown = (e) => {
   if (e.key === "Escape" && $(".open")) {
     menu.click();
@@ -31,48 +43,20 @@ all(".slides button").forEach(
       photo.onload = () => {
         if (motion.matches)
           photo.animate(
-            [{ opacity: 0.35, scale: 1.035 }, { opacity: 1, scale: 1 }],
+            [
+              { opacity: 0.35, scale: 1.035 },
+              { opacity: 1, scale: 1 },
+            ],
             { duration: 670, easing: "cubic-bezier(.19,1,.22,1)" },
           );
       };
-      photo.src = new URL(
-        ["hero.webp", "4.webp", "1.webp"][index],
-        siteRoot,
-      );
+      photo.src = new URL(["hero.webp", "4.webp", "1.webp"][index], siteRoot);
       $(".hero").classList.toggle("alternate", index !== 0);
       $("output").textContent = "0" + (index + 1);
       $(".track div").style.transform = "translateX(" + index * 100 + "%)";
     }),
 );
 const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-let scrollEngine, observer;
-function configureMotion() {
-  scrollEngine?.destroy();
-  observer?.disconnect();
-  if (!motion.matches) {
-    all(".revealing").forEach(el => el.classList.remove("revealing"));
-    return;
-  }
-  if (window.Lenis) {
-    scrollEngine = new Lenis({
-      autoRaf: true,
-      lerp: 0.115,
-      anchors: true,
-      prevent: node => node.matches?.("textarea,select"),
-    });
-  }
-  observer = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(target);
-      target.classList.add("revealing");
-      target.addEventListener("animationend", () => target.classList.remove("revealing"), { once: true });
-    }
-  });
-  all(".split img, .gallery img, .folio img, #overview strong").forEach(el => observer.observe(el));
-}
-configureMotion();
-motion.addEventListener("change", configureMotion);
 all("details[name=services]").forEach(
   (d, i) =>
     (d.ontoggle = () => {
@@ -80,25 +64,56 @@ all("details[name=services]").forEach(
         $(".dark img").src = siteRoot.href + [1, 3, 4, 2, 3][i] + ".webp";
     }),
 );
-all("select").forEach(
-  (s) =>
-    (s.onchange = () => {
-      all(".cards article").forEach(
-        (card) =>
-          (card.hidden = all("select").some(
-            (el) => el.value && !card.textContent.includes(el.value),
-          )),
-      );
-      $("#empty").hidden = !!$(".cards article:not([hidden])");
-    }),
-);
+const filters = all("select");
+if (filters.length) {
+  const profiles = all(".cards article").map((card) => [
+    card,
+    JSON.parse(decodeURIComponent(card.dataset.values)),
+  ]);
+  function updateResults() {
+    let count = 0;
+    for (const [card, values] of profiles) {
+      card.hidden = filters.some((el, i) => el.value && values[i] !== el.value);
+      if (!card.hidden) count++;
+    }
+    const selected = filters.map((el) => el.value).filter(Boolean);
+    $("#empty").hidden = count > 0;
+    $("#count").textContent = [
+      t("Profiles", "الملفات") + " (" + count + ")",
+      ...selected,
+    ].join(" · ");
+    $("#reset").disabled = !selected.length;
+  }
+  filters.forEach((el) => (el.onchange = updateResults));
+  $("#reset").onclick = () => {
+    filters.forEach((el) => (el.value = ""));
+    updateResults();
+    filters[0].focus();
+  };
+  window.addEventListener("pageshow", updateResults);
+  updateResults();
+}
 const form = $("form");
-if (form && !form.hasAttribute("inert")) {
-  if (form.elements.services && location.search.includes("talent=1"))
-    form.elements.services.value = t(
-      "Curated talent list",
-      "قائمة مواهب مختارة",
-    );
+const options = $(".brands [data-options]");
+if (options) {
+  const query = new URLSearchParams(location.search),
+    service = query.get("service");
+  const topic =
+    query.get("talent") === "1"
+      ? t("Curated talent list", "قائمة مواهب مختارة")
+      : service && /^[0-3]$/.test(service)
+        ? JSON.parse(decodeURIComponent(options.dataset.options))[service]
+        : null;
+  if (topic && form) form.elements.services.value = topic;
+  if (topic && !form) {
+    const email = $(".offline a");
+    const url = new URL(email.href);
+    url.searchParams.set("subject", topic);
+    email.href = url.href.replaceAll("+", "%20");
+    $("aside a[href^='mailto:']").href = email.href;
+  }
+}
+if (form) {
   const status = $("[role=status]"),
     submit = $("form button");
   form.onsubmit = async (e) => {
@@ -116,10 +131,20 @@ if (form && !form.hasAttribute("inert")) {
         (file && (file.size > 5000000 || file.type !== "application/pdf"))
       ) {
         field.setAttribute("aria-invalid", "true");
-        field.oninput = () => field.removeAttribute("aria-invalid");
+        field.setAttribute("aria-describedby", "feedback");
+        field.oninput = () => {
+          field.removeAttribute("aria-invalid");
+          field.removeAttribute("aria-describedby");
+          status.textContent = "";
+        };
         status.textContent =
           t("Please check ", "يرجى مراجعة ") +
-          field.parentNode.firstChild.textContent;
+          field.parentNode.firstChild.textContent +
+          (field.type === "tel"
+            ? t(" (7–15 digits)", " (٧–١٥ رقماً)")
+            : field.type === "url"
+              ? t(" (include https://)", " (أضف https://)")
+              : "");
         field.focus();
         return;
       }

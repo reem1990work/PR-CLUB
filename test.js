@@ -17,6 +17,10 @@ const root = await mkdtemp(tmpdir() + "/pr-test-"),
 const server = spawn(process.execPath, ["server.js"], {
   env: { ...process.env, PORT: "3139", SITE_URL: base, DATA_DIR: dir },
 });
+await new Promise((resolve, reject) => {
+  server.stdout.once("data", resolve);
+  server.once("exit", () => reject(Error("Test server failed to start")));
+});
 const browser = await chromium.launch({
   executablePath: process.env.BROWSER_PATH,
 });
@@ -56,7 +60,7 @@ try {
           await page.click(".regions details:nth-child(2) summary");
           await page.click(".dark details:first-of-type summary");
         }
-        if (k === "talent")
+        if (k === "talent") {
           for (const el of await page.locator("select").all()) {
             await el.selectOption({ index: 1 });
             assert.ok(
@@ -64,6 +68,12 @@ try {
             );
             await el.selectOption({ index: 0 });
           }
+          await page.locator("select").nth(0).selectOption({ index: 1 });
+          await page.locator("select").nth(1).selectOption({ index: 2 });
+          assert.ok(await page.isVisible("#empty"));
+          await page.click("#reset");
+          assert.equal(await page.locator(".cards article:visible").count(), 6);
+        }
         if (width !== 390 || !["brands", "join", "contact"].includes(k))
           continue;
         await page.click("form button");

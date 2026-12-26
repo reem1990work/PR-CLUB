@@ -17,13 +17,9 @@ const assets = [
   "hero.webp",
   "logo.svg",
   "Readex-LICENSE.txt",
-  "Lenis-LICENSE.txt",
-  "lenis.min.js",
   "app.js",
   "style.css",
   "readex.woff2",
-  "vogera.woff2",
-  "vogera-italic.woff2",
 ];
 for (const file of assets) await copyFile("public/" + file, "dist/" + file);
 const urls = [];
@@ -33,42 +29,29 @@ for (const lang of ["en", "ar"])
     const dir = "dist/" + route;
     await mkdir(dir, { recursive: true });
     urls.push(site.href + route);
-    const notice =
-      lang === "ar"
-        ? "استقبال الطلبات عبر الموقع غير متاح حالياً. لن تُرسل أي بيانات."
-        : "Online submissions are currently unavailable. No information will be sent.";
-    let html = render("/" + route, site.href.slice(0, -1)).replace(
-      /(href|src)="\/(?!\/)([^"]*)"/g,
-      (_, attr, value) => {
-        const [path, query] = value.split("?");
-        const slash =
-          /^(en|ar)(\/|$)/.test(path) && !path.endsWith("/") ? "/" : "";
-        return (
-          attr +
-          '="' +
-          site.pathname +
-          path +
-          slash +
-          (query ? "?" + query : "") +
-          '"'
-        );
-      },
-    );
+    let html = render(
+      "/" + route,
+      site.href.slice(0, -1),
+      Boolean(backend),
+    ).replace(/(href|src)="\/(?!\/)([^"]*)"/g, (_, attr, value) => {
+      const [path, query] = value.split("?");
+      const slash =
+        /^(en|ar)(\/|$)/.test(path) && !path.endsWith("/") ? "/" : "";
+      return (
+        attr +
+        '="' +
+        site.pathname +
+        path +
+        slash +
+        (query ? "?" + query : "") +
+        '"'
+      );
+    });
     if (backend)
       html = html.replace(
         'action="/submit/',
         'action="' + backend + "/submit/",
       );
-    else
-      html = html
-        .replace(
-          /<form action="[^"]+"/,
-          '<p role="note">' + notice + '</p><form inert aria-disabled="true"',
-        )
-        .replace(/<(input|textarea|button)\b/g, (tag) =>
-          tag === "<button" ? tag : tag + " disabled",
-        )
-        .replace('<button class="btn"', '<button disabled class="btn"');
     await writeFile(dir + "index.html", html);
   }
 await copyFile("index.html", "dist/index.html");

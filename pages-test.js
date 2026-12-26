@@ -4,10 +4,10 @@ import express from "express";
 import { pages } from "./view.js";
 const live = process.argv.includes("--live");
 const app = express();
-app.use("/PR-CLUB", express.static("dist"));
+app.use(express.static("dist"));
 const server = live ? null : app.listen(3140);
-const publicRoot = "https://reem1990work.github.io/PR-CLUB/";
-const root = live ? publicRoot : "http://localhost:3140/PR-CLUB/";
+const publicRoot = "https://globalprclub.com/";
+const root = live ? publicRoot : "http://localhost:3140/";
 const browser = await chromium.launch({
   executablePath: process.env.BROWSER_PATH,
 });
@@ -59,15 +59,27 @@ try {
             fonts: [...document.fonts]
               .filter((f) => f.status === "loaded")
               .map((f) => f.family),
-            links: [...document.links].map((a) => a.href.split(/[?#]/)[0]),
+            links: [...document.links]
+              .filter((a) => a.origin === location.origin)
+              .map((a) => a.href.split(/[?#]/)[0]),
           };
         });
         assert.equal(info.width, width, url);
         assert.ok(info.fonts.includes("Readex"));
-        if (lang === "en") assert.ok(info.fonts.includes("Vogera"));
+        assert.ok((await page.locator("h1").count()) === 1);
         for (const href of info.links) assert.ok(routes.has(href), href);
-        if (await page.locator("form").count())
-          assert.ok(await page.locator("form button").isDisabled());
+        if (/\/(brands|join|contact)\/$/.test(url)) {
+          assert.equal(await page.locator("form").count(), 0);
+          assert.ok(await page.locator("[role=note]").isVisible());
+          assert.ok(
+            await page.locator(".offline a[href^='mailto:']").isVisible(),
+          );
+          assert.ok(
+            await page
+              .locator("aside a[href='https://wa.me/9647702775669']")
+              .isVisible(),
+          );
+        }
         if (url.endsWith("/" + lang + "/")) {
           await page.screenshot({
             path:

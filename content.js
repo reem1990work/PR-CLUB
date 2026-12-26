@@ -1,4 +1,9 @@
-export const contact = { email: "", whatsapp: "", social: {} };
+export const contact = {
+  email: "Info@globalprclub.com",
+  partnerships: "Reem@globalprclub.com",
+  whatsapp: "9647702775669",
+  social: {},
+};
 export const projects = [];
 export const services = [
   [
