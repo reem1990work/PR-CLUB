@@ -4,6 +4,12 @@ Run `node build.js` after checkout and after editing source files. Then open the
 
 Edit page markup in `view.js`, bilingual copy in `content.js`, and styles in `public/style.css`.
 
+## Layout and motion
+
+Use public/system.css for palette, spacing, type, grid and motion values. The page inset and gutters align the masthead, content and footer. The desktop grid has 12 columns, with a 4/8 hero split and a 5/1/6 editorial split. The tablet grid uses eight columns at 900px and below. Phones use four at 700px and below. Keep the logo at its native 749 by 486 ratio. Header height follows the logo width with one rem of total vertical clearance.
+
+Use espresso and gold from the logo, ivory for the reading surface, and garnet for actions and selections. Keep the final two words of prose together. Check both languages when changing copy. Lenis smooths wheel input while touch scrolling remains native. Reduced motion disables Lenis and the entrance sequences.
+
 ## GitHub Pages
 
 The public site is https://globalprclub.com/. Push to main or manually run Publish GLOBAL PR CLUB in Actions. The workflow exports all 18 routes with Node, then publishes only dist through GitHub Pages. The export requires no installed packages. Run `npm run build` locally. After installing the test dependencies below, run `npm run test:pages` to test the export under / or `npm run test:pages -- --live` to check the public deployment with forms disabled.
@@ -29,7 +35,7 @@ Edit the trusted source files, preview both languages, commit and redeploy. Text
 - In content.js, edit services, markets, industries, events, form fields and contact. Keep the market order UAE, Saudi Arabia, Iraq to match the Natural Earth outlines in map.js. To add a country, add its matching outline and update the market count in view.js.
 - Set contact.email for general inquiries, contact.partnerships for brands and creators, contact.whatsapp to international digits without a plus sign, and contact.social to an object mapping platform names to approved HTTPS URLs. Keep both inboxes configured for the static email drafts. The email link does not forward submissions.
 - Replace the sample talent rows with approved profiles. Each row holds market index (0, 1 or 2), category, platform, tier, collaboration type, approved display name and public image path. Use bilingual text pairs for translated values. Omitting a name marks a sample. Never add private details or rates. Filter options follow the rows.
-- Add approved media to public under short filenames. Use compressed WebP and browser-compatible MP4 with embedded captions where needed. The current images are AI-generated editorial illustrations. The transparent vector trace of the supplied logo is public/logo.svg. The carousel uses hero.webp, 4.webp and 1.webp in public/app.js. Event image paths are in content.js. Update the service image mapping in public/app.js when changing their order.
+- Add approved media to public under short filenames. Use compressed WebP and browser-compatible MP4 with embedded captions where needed. The current images are AI-generated editorial illustrations. The transparent vector trace of the supplied logo is public/logo.svg. The homepage photo sequence uses the features array in view.js. Each entry pairs an image number with a service index and a bilingual caption. Event image paths are in content.js. Update the service image mapping in public/app.js when changing their order.
 - Edit page titles, hero, about, SEO, landing pages and button copy in view.js. Client-side validation and feedback are in public/app.js. Styling is in public/style.css.
 - Add one object per campaign to projects in content.js using this shape. Fill text fields with bilingual pairs. Write results only after verification. Obtain permission for every asset and set published to true only after approval. Files placed in public are accessible by URL even when a project is hidden. Keep drafts and private assets elsewhere.
 

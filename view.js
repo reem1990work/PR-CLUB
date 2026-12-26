@@ -64,24 +64,39 @@ export function render(url, base, online = true) {
   const desc = t(
     "We connect brands with creators and the press across the UAE, Saudi Arabia and Iraq through PR campaigns, partnerships and live events.|نربط العلامات التجارية بصنّاع المحتوى والإعلام في الإمارات والسعودية والعراق عبر حملات العلاقات العامة والشراكات والفعاليات.",
   );
-  const hero = `<section class="hero"><img fetchpriority="high" src="/hero.webp" width="1774" height="887" alt=""><div class="copy"><small>${t("Global PR Club  ·  PR & Influencer Marketing|وكالة علاقات عامة وتسويق عبر المؤثرين")}</small>
-<h1>${t(
-    "Where Brands<br>Meet <i>Influence.</i>|حيث تلتقي<br><i>العلامات بالتأثير.</i>",
-  )
-    .split("<br>")
-    .map((line) => '<span class="line"><span>' + line + "</span></span>")
-    .join(" ")}</h1><p>${desc}</p>
-<div class="actions">${cta("brands", "Work With Us|تعاون معنا")}${cta("join", "Join Our Talent Network|انضم إلى شبكة المواهب", "outline")}</div></div>
-<div class="controls"><a href="#overview"><span>↓</span>${t("Scroll to explore|اكتشف المزيد")}</a><div dir="ltr" class="slides"><output aria-label="${t("Current image|الصورة الحالية")}">01</output><div class="track"><div></div></div>03<button aria-label="${t("Previous image|الصورة السابقة")}">←</button><button aria-label="${t("Next image|الصورة التالية")}">→</button></div></div></section>
-<section id="overview">
+  const features = [
+    [2, 3, "Influencer coverage|تغطية المؤثرين"],
+    [3, 4, "Talent relations|علاقات المواهب"],
+    [1, 0, "Brand communications|اتصال العلامات التجارية"],
+  ];
+  const hero = `<section class="hero">
+  <h1 dir="ltr" aria-label="Global PR Club" class="mast"><svg viewBox="0 0 1200 155" aria-hidden="true">
+    <text x="-4" y="134" textLength="1204" lengthAdjust="spacingAndGlyphs">GLOBAL PR CLUB</text>
+  </svg></h1>
+  <div class="spread">
+    <div class="lead">
+      <a class="places" href="#markets">${t("UAE &nbsp; / &nbsp; Saudi Arabia &nbsp; / &nbsp; Iraq|الإمارات &nbsp; / &nbsp; السعودية &nbsp; / &nbsp; العراق")}</a>
+      <div><h2>${t("Public relations &amp; influencer marketing|العلاقات العامة والتسويق عبر المؤثرين")}</h2>
+      <p>${t("We bring brands, creators and the press together through campaigns and live events across three regional markets.|نجمع العلامات التجارية وصنّاع المحتوى والإعلام من خلال الحملات والفعاليات في ثلاثة أسواق بالمنطقة.")}</p></div>
+      <div class="actions">${cta("brands", "Work with us|تعاون معنا")}${cta("join", "Join our talent network|انضم إلى شبكة المواهب", "text")}</div>
+    </div>
+    <div class="edition">
+      <div class="reel" role="group" aria-label="${t("Featured services|خدمات مختارة")}">
+        ${features.map(([image, service, title], i) => `<button class="frame" data-service="${service}" aria-label="${t(title)}" aria-pressed="${i === 0}"><img src="/${image}.webp" alt="" width="621" height="621" ${i ? "" : 'fetchpriority="high"'}><span aria-hidden="true">0${i + 1}</span></button>`).join("")}
+      </div>
+      <div class="caption"><a href="${path("services")}#service-${features[0][1]}"><span>${t(features[0][2])}</span>${arrow}</a>
+      <div class="slides"><output aria-live="polite">01</output><span> / 0${features.length}</span><button aria-label="${t("Previous image|الصورة السابقة")}">←</button><button aria-label="${t("Next image|الصورة التالية")}">→</button></div></div>
+    </div>
+  </div>
+  </section><section id="overview">
 <div><strong dir="ltr">50–75</strong>${t("Creators in our network, approximately|مؤثر وصانع محتوى تقريباً")}</div>
 <div><strong>3</strong>${t("Markets across the region|أسواق في المنطقة")}</div>
 ${cta("talent", "Explore the talent network|استكشف شبكة المواهب", "text")}
 </section>`;
-  const about = `<section class="split"><img width="621" height="621" src="/3.webp" alt=""><div><small>${t("Our regional perspective|رؤيتنا للمنطقة")}</small><h2>${t("Connecting Global Brands with Regional Voices.|نصل العلامات العالمية بأصوات المنطقة.")}</h2><p>${t("We are a regional PR and influencer marketing agency focused on the UAE, Saudi Arabia and Iraq. We want regional creators to have a voice in how international brands tell their stories here.|نحن وكالة إقليمية للعلاقات العامة والتسويق عبر المؤثرين، نركّز على الإمارات والسعودية والعراق. طموحنا أن يشارك مبدعو المنطقة في صياغة قصص العلامات العالمية في أسواقنا.")}</p><p>${t("We start by listening to the people a brand wants to reach. Cultural understanding guides our casting, clear agreements protect both sides, and honest reporting informs the next campaign.|نبدأ بالاستماع إلى الجمهور. نختار المواهب بفهم لثقافة كل سوق، ونحفظ حقوق الطرفين باتفاقات واضحة، ونبني خططنا المقبلة على تقييم صادق للنتائج.")}</p>${cta("brands", "Work With Us|تعاون معنا")}</div></section>`;
-  const serviceBlock = `<section class="split dark"><div><small>${t("Our expertise|خبراتنا")}</small><h2>${t("Our Services|خدماتنا")}</h2>${services.map(([a, b], i) => `<details name="services" ${i === 3 ? "open" : ""}><summary>${t(a)}</summary><p>${t(b)}</p>${link(i === 4 ? "join" : "brands?service=" + i, t(i === 4 ? "Join our network|انضم إلى شبكتنا" : "Start a brief|أرسل طلبك") + arrow)}</details>`).join("")}${cta("services", "Explore all services|استكشف كل الخدمات", "text")}</div><img loading="lazy" src="/2.webp" alt=""></section>`;
-  const region = `<section class="pad markets"><h2>${t("Our Markets|أسواقنا")}</h2><div class="geography"><svg viewBox="0 0 470 490" aria-hidden="true">${shapes.map((shape, i) => `<path data-region="${i}" d="${shape}"/>`).join("")}</svg><div class="regions">${markets.map(([a, b], i) => `<details name="region" ${!i ? "open" : ""}><summary>${t(a)}</summary><p>${t(b)}</p></details>`).join("")}</div></div><h2>${t("Industries We Serve|قطاعاتنا")}</h2><div class="industries">${industries.map((s) => "<div>" + t(s) + "</div>").join("")}</div></section>`;
-  const gallery = `<section class="pad">${p ? "" : "<h2>" + t("Events & Brand Experiences|الفعاليات وتجارب العلامات") + "</h2>"}<div class="gallery">${events
+  const about = `<section class="split"><img width="1774" height="887" class="portrait" src="/hero.webp" alt=""><div><small>${t("Our regional perspective|رؤيتنا للمنطقة")}</small><h2>${t("Connecting Global Brands with Regional Voices.|نصل العلامات العالمية بأصوات المنطقة.")}</h2><p>${t("We are a regional PR and influencer marketing agency focused on the UAE, Saudi Arabia and Iraq. We want regional creators to have a voice in how international brands tell their stories here.|نحن وكالة إقليمية للعلاقات العامة والتسويق عبر المؤثرين، نركّز على الإمارات والسعودية والعراق. طموحنا أن يشارك مبدعو المنطقة في صياغة قصص العلامات العالمية في أسواقنا.")}</p><p>${t("We start by listening to the people a brand wants to reach. Cultural understanding guides our casting, clear agreements protect both sides, and honest reporting informs the next campaign.|نبدأ بالاستماع إلى الجمهور. نختار المواهب بفهم لثقافة كل سوق، ونحفظ حقوق الطرفين باتفاقات واضحة، ونبني خططنا المقبلة على تقييم صادق للنتائج.")}</p>${cta("brands", "Work With Us|تعاون معنا")}</div></section>`;
+  const serviceBlock = `<section class="split dark" id="expertise"><div><small>${t("Our expertise|خبراتنا")}</small><h2>${t("Our Services|خدماتنا")}</h2>${services.map(([a, b], i) => `<details name="services" ${i === 3 ? "open" : ""}><summary>${t(a)}</summary><p>${t(b)}</p>${link(i === 4 ? "join" : "brands?service=" + i, t(i === 4 ? "Join our network|انضم إلى شبكتنا" : "Start a brief|أرسل طلبك") + arrow)}</details>`).join("")}${cta("services", "Explore all services|استكشف كل الخدمات", "text")}</div><img loading="lazy" src="/2.webp" alt=""></section>`;
+  const region = `<section class="pad markets" id="markets"><h2>${t("Our Markets|أسواقنا")}</h2><div class="geography"><svg viewBox="0 0 470 490" aria-hidden="true">${shapes.map((shape, i) => `<path data-region="${i}" d="${shape}"/>`).join("")}</svg><div class="regions">${markets.map(([a, b], i) => `<details name="region" ${!i ? "open" : ""}><summary>${t(a)}</summary><p>${t(b)}</p></details>`).join("")}</div></div><h2>${t("Industries We Serve|قطاعاتنا")}</h2><div class="industries">${industries.map((s) => "<div>" + t(s) + "</div>").join("")}</div></section>`;
+  const gallery = `<section class="pad" id="events">${p ? "" : "<h2>" + t("Events & Brand Experiences|الفعاليات وتجارب العلامات") + "</h2>"}<div class="gallery">${events
     .slice(0, p ? 4 : 2)
     .map(
       ([a, b, img], i) =>
@@ -90,7 +105,7 @@ ${cta("talent", "Explore the talent network|استكشف شبكة المواهب
     .join(
       "",
     )}</div>${p ? cta("brands?service=2", "Plan an Event|خطّط لفعاليتك") : cta("events", "Explore all events|كل الفعاليات", "text")}</section>`;
-  const process = `<section class="method pad"><h2>${t("How we work|كيف نعمل")}</h2><ol>${[
+  const process = `<section class="method pad" id="process"><h2>${t("How we work|كيف نعمل")}</h2><ol>${[
     [
       "Understand the audience|فهم الجمهور",
       "We start with the people you want to reach and how they discover brands in each market.|نبدأ بتحديد جمهورك وكيف يتعرّف على العلامات التجارية في كل سوق.",
@@ -108,12 +123,12 @@ ${cta("talent", "Explore the talent network|استكشف شبكة المواهب
     .join(
       "",
     )}</ol>${cta(p ? "portfolio" : "about", p ? "Our portfolio|أعمالنا" : "About the agency|عن الوكالة", "text")}</section>`;
-  const directory = `<section class="directory pad">${services.map(([a, b], i) => `<article><h2>${t(a)}</h2><div><p>${t(b)}</p>${cta(i === 4 ? "join" : "brands?service=" + i, ["Plan your PR campaign|خطط لحملتك الإعلامية", "Brief us on a collaboration|أخبرنا عن التعاون", "Plan an event|خطط لفعالية", "Request event coverage|اطلب تغطية فعالية", "Join the network|انضم إلى الشبكة"][i], "text")}</div></article>`).join("")}</section>`;
+  const directory = `<section class="directory pad"><aside class="service-index"><img width="621" height="621" src="/1.webp" alt=""><div>${services.map(([name], i) => `<a href="#service-${i}"><span>0${i + 1}</span>${t(name)}</a>`).join("")}</div></aside><div class="service-copy">${services.map(([a, b], i) => `<article id="service-${i}"><h2>${t(a)}</h2><div><p>${t(b)}</p>${cta(i === 4 ? "join" : "brands?service=" + i, ["Plan your PR campaign|خطط لحملتك الإعلامية", "Brief us on a collaboration|أخبرنا عن التعاون", "Plan an event|خطط لفعالية", "Request event coverage|اطلب تغطية فعالية", "Join the network|انضم إلى الشبكة"][i], "text")}</div></article>`).join("")}</div></section>`;
   const closing = `<section class="closing pad"><h2>${t("Work with Global PR Club|تعاون مع جلوبال بي آر كلوب")}</h2><div class="actions">${cta("brands", "For brands|للعلامات التجارية")}${cta("join", "For creators|لصنّاع المحتوى", "text")}</div></section>`;
   const profiles = talent.map(([m, ...values]) =>
     [markets[m][0], ...values].map(t),
   );
-  const network = `<section class="pad"><p>${t("Our network spans approximately 50–75 influencers, bloggers, UGC creators and media personalities, from nano to mega reach. Explore example profiles or request a shortlist for your brief.|تضم شبكتنا نحو ٥٠ إلى ٧٥ مؤثراً ومدوّناً وصانع محتوى وإعلامياً، من الحسابات المتخصصة الصغيرة إلى الأوسع انتشاراً. استكشف النماذج أو اطلب قائمة تناسب حملتك.")}</p>
+  const network = `<section class="pad network"><p>${t("Our network spans approximately 50–75 influencers, bloggers, UGC creators and media personalities, from nano to mega reach. Explore example profiles or request a shortlist for your brief.|تضم شبكتنا نحو ٥٠ إلى ٧٥ مؤثراً ومدوّناً وصانع محتوى وإعلامياً، من الحسابات المتخصصة الصغيرة إلى الأوسع انتشاراً. استكشف النماذج أو اطلب قائمة تناسب حملتك.")}</p>
 <div class="filters">${filters.map((f, i) => `<label>${t(f)}<select><option value="">${t("All|الكل")}</option>${[...new Set(profiles.map((row) => row[i]))].map((v) => "<option>" + v + "</option>").join("")}</select></label>`).join("")}</div>
 <div class="results"><span role="status" id="count">${profiles.length} ${t("profiles|ملفات")}</span><button type="button" id="reset">${t("Clear filters|مسح عوامل التصفية")}</button></div><div class="cards">${profiles
     .map(
@@ -127,7 +142,7 @@ ${cta("talent", "Explore the talent network|استكشف شبكة المواهب
       "",
     )}</div><p id="empty" hidden>${t("No matches. Try fewer filters.|لا توجد نتائج. جرّب تقليل عوامل التصفية.")}</p>${cta("brands?talent=1", "Request a Curated Talent List|اطلب قائمة مواهب مختارة")}</section>`;
   const live = projects.filter((x) => x.published);
-  const portfolio = `<section class="pad">${live.length ? live.map((x) => `<article><h2>${t(x.name)}</h2><h3>${[x.brand, x.industry, x.country].map(t).join(" · ")}</h3>${["objectives", "services", "participation", "deliverables", "verifiedResults"].map((k) => (x[k] ? "<p>" + t(x[k]) + "</p>" : "")).join("")}${x.images.map((src) => '<img loading="lazy" alt="" src="' + src + '">').join("")}${x.videos.map((src) => '<video controls preload="none" src="' + src + '"></video>').join("")}</article>`).join("") : '<div class="folio"><div><h2>' + t("Our approach to publication|سياسة النشر") + "</h2>" + cta("services", "Explore services|استكشف خدماتنا", "text") + "</div><p>" + t("Case studies are published with brand approval. Tell us your sector and objectives to discuss a relevant campaign approach.|ننشر دراسات الحالة بموافقة العلامات التجارية. شاركنا قطاعك وأهدافك لنناقش نهجاً يناسب حملتك.") + "</p></div>"}${cta("contact", "Discuss a Project|ناقش مشروعك")}</section>`;
+  const portfolio = `<section class="pad work">${live.length ? live.map((x) => `<article><h2>${t(x.name)}</h2><h3>${[x.brand, x.industry, x.country].map(t).join(" · ")}</h3>${["objectives", "services", "participation", "deliverables", "verifiedResults"].map((k) => (x[k] ? "<p>" + t(x[k]) + "</p>" : "")).join("")}${x.images.map((src) => '<img loading="lazy" alt="" src="' + src + '">').join("")}${x.videos.map((src) => '<video controls preload="none" src="' + src + '"></video>').join("")}</article>`).join("") : '<div class="folio"><div><h2>' + t("Our approach to publication|سياسة النشر") + "</h2>" + cta("services", "Explore services|استكشف خدماتنا", "text") + "</div><p>" + t("Case studies are published with brand approval. Tell us your sector and objectives to discuss a relevant campaign approach.|ننشر دراسات الحالة بموافقة العلامات التجارية. شاركنا قطاعك وأهدافك لنناقش نهجاً يناسب حملتك.") + "</p></div>"}${cta("contact", "Discuss a Project|ناقش مشروعك")}</section>`;
   const buttons = {
     brands: "Let’s Build Your Next Campaign|لنصنع حملتك المقبلة",
     join: "Join GLOBAL PR CLUB|انضم إلى GLOBAL PR CLUB",
@@ -215,7 +230,12 @@ ${cta("talent", "Explore the talent network|استكشف شبكة المواهب
         "": "PR Agency Dubai & Influencer Marketing UAE|وكالة علاقات عامة في دبي وتسويق عبر المؤثرين في الإمارات",
       }[p] || title,
     ) + " — GLOBAL PR CLUB";
-  return `<!doctype html><html lang="${lang}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${seo}</title><meta name="description" content="${intro[p] ? t(intro[p]) : desc}"><meta property="og:title" content="${seo}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${base}/hero.webp"><meta property="og:url" content="${base + url}"><link rel="canonical" href="${base + url}">${["en", "ar"].map((l) => `<link rel="alternate" hreflang="${l}" href="${base + url.replace(lang, l)}">`).join("")}<link rel="preload" href="/readex.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
-<body class="${p ? "inner" : "home"}"><a class="skip" href="#main">${t("Skip to content|انتقل للمحتوى")}</a><header>${logo}<nav id="menu">${nav}<div class="mobile">${link("brands")}${link("join")}${link("contact")}</div></nav><div class="tools"><div dir="ltr" class="langs">${["en", "ar"].map((l) => `<a href="${url.replace(lang, l)}" lang="${l}" ${l === lang ? 'aria-current="true"' : ""}>${l === "ar" ? "العربية" : "EN"}</a>`).join(" / ")}</div>${cta("contact", pages.contact, "outline")}<button class="mobile" aria-controls="menu" aria-expanded="false" aria-label="${t("Menu|القائمة")}">☰</button></div></header>
+  const html = `<!doctype html><html lang="${lang}" dir="${ar ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${seo}</title><meta name="description" content="${intro[p] ? t(intro[p]) : desc}"><meta property="og:title" content="${seo}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta property="og:image" content="${base}/hero.webp"><meta property="og:url" content="${base + url}"><link rel="canonical" href="${base + url}">${["en", "ar"].map((l) => `<link rel="alternate" hreflang="${l}" href="${base + url.replace(lang, l)}">`).join("")}<link rel="preload" href="/readex.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/system.css"><link rel="stylesheet" href="/style.css"><script defer src="/lenis.min.js"></script><script defer src="/app.js"></script></head>
+<body class="${p ? "inner" : "home"}"><a class="skip" href="#main">${t("Skip to content|انتقل للمحتوى")}</a><header>${logo}<nav id="menu" data-lenis-prevent>${nav}<div class="mobile">${link("brands")}${link("join")}${link("contact")}</div></nav><div class="tools"><div dir="ltr" class="langs">${["en", "ar"].map((l) => `<a href="${url.replace(lang, l)}" lang="${l}" ${l === lang ? 'aria-current="true"' : ""}>${l === "ar" ? "العربية" : "EN"}</a>`).join(" / ")}</div>${cta("contact", pages.contact, "outline")}<button class="mobile" aria-controls="menu" aria-expanded="false" aria-label="${t("Menu|القائمة")}">☰</button></div></header>
 <main id="main">${p ? "<h1>" + title + "</h1>" : ""}${body}</main><footer><div>${logo}<span>${t("UAE · Saudi Arabia · Iraq|الإمارات · السعودية · العراق")}</span></div><div>${nav}</div><div>${link("brands")}${link("join")}${link("contact")}${channels}</div></footer></body></html>`;
+  // Keep the final pair together in prose, including on small screens.
+  return html.replace(
+    /<p>([^<>]+)<\/p>/g,
+    (_, copy) => "<p>" + copy.replace(/ (\S+)$/u, "\u00a0$1") + "</p>",
+  );
 }

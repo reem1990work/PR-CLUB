@@ -9,7 +9,7 @@ const preview = process.env.PREVIEW_URL;
 const server = live || preview ? null : app.listen(3140);
 const publicRoot = "https://globalprclub.com/";
 const root = live ? publicRoot : preview || "http://localhost:3140/";
-const entry = !live && process.env.PREVIEW_ENTRY || root;
+const entry = (!live && process.env.PREVIEW_ENTRY) || root;
 const browser = await chromium.launch({
   executablePath: process.env.BROWSER_PATH,
 });
@@ -88,7 +88,17 @@ try {
               "/tmp/pr-" + (live ? "live" : "local") + width + lang + ".png",
           });
           await page.click(".slides button:last-child");
-          await page.locator(".hero img").evaluate((i) => i.decode());
+          const selected = page.locator('.frame[aria-pressed="true"]');
+          assert.equal(await selected.getAttribute("data-service"), "4");
+          await selected.locator("img").evaluate((i) => i.decode());
+          assert.equal(
+            await page.locator(".caption a").evaluate((a) => a.href),
+            url + "services/#service-4",
+          );
+          await selected.press(lang === "ar" ? "ArrowLeft" : "ArrowRight");
+          assert.equal(await selected.getAttribute("data-service"), "0");
+          assert.ok(await selected.evaluate((el) => el.matches(":focus")));
+          assert.equal(await page.locator("html.lenis").count(), 0);
           await page.click(".dark summary");
           await page.waitForFunction(() =>
             document.querySelector(".dark img").src.endsWith("/1.webp"),

@@ -17,7 +17,10 @@ const assets = [
   "hero.webp",
   "logo.svg",
   "Readex-LICENSE.txt",
+  "lenis.min.js",
+  "Lenis-LICENSE.txt",
   "app.js",
+  "system.css",
   "style.css",
   "readex.woff2",
 ];
@@ -35,18 +38,10 @@ for (const lang of ["en", "ar"])
       site.href.slice(0, -1),
       Boolean(backend),
     ).replace(/(href|src)="\/(?!\/)([^"]*)"/g, (_, attr, value) => {
-      const [path, query] = value.split("?");
+      const [, path, suffix] = value.match(/^([^?#]*)(.*)$/);
       const slash =
         /^(en|ar)(\/|$)/.test(path) && !path.endsWith("/") ? "/" : "";
-      return (
-        attr +
-        '="' +
-        root +
-        path +
-        slash +
-        (query ? "?" + query : "") +
-        '"'
-      );
+      return attr + '="' + root + path + slash + (suffix || "") + '"';
     });
     if (backend)
       html = html.replace(

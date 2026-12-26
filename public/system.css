@@ -1,0 +1,80 @@
+﻿/* Brand primitives. Espresso and gold come from logo.svg. */
+:root {
+  --espresso: #302416;
+  --gold: #96794e;
+  --garnet: #682537;
+  --ivory: #faf8f3;
+  --linen: #ece5d9;
+  --taupe: #685c50;
+  --sand: #cec1ae;
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --s9: 6rem;
+  --s10: 8rem;
+
+  /* Roles and reading sizes */
+  --paper: var(--ivory);
+  --ink: var(--espresso);
+  --muted: var(--taupe);
+  --action: var(--garnet);
+  --accent: var(--gold);
+  --rule: var(--sand);
+  --surface: var(--linen);
+  --body: Readex, sans-serif;
+  --display: Georgia, "Times New Roman", serif;
+  --type-label: 0.8125rem;
+  --type-ui: 0.875rem;
+  --type-body: 1rem;
+  --type-intro: clamp(1.125rem, 1.4vw, 1.5rem);
+  --type-item: clamp(1.5rem, 2.25vw, 2.75rem);
+  --type-feature: clamp(2rem, 3.05vw, 3.5rem);
+  --type-section: clamp(2.125rem, 5vw, 5.5rem);
+  --type-page: clamp(2.5rem, 8vw, 9rem);
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --quick: 200ms;
+  --move: 420ms;
+  --reveal: 760ms;
+  --stagger: 120ms;
+
+  /* 12/8/4 columns. Section spacing and page inset share this grid. */
+  --columns: 12;
+  --grid: repeat(var(--columns), minmax(0, 1fr));
+  --gutter: clamp(var(--s4), 2vw, var(--s6));
+  --g: max(var(--s4), 4.2vw, (100vw - 1640px)/2);
+  --section: clamp(var(--s7), 7vw, var(--s10));
+  --block: clamp(var(--s6), 4vw, var(--s8));
+  --logo-width: clamp(7.5rem, 9vw, 9rem);
+  --header-height: calc(var(--logo-width) * 486 / 749 + var(--s4));
+  --button-height: 3.25rem;
+  --touch: 2.75rem;
+  --image-gap: clamp(var(--s1), 0.7vw, var(--s3));
+}
+:root[dir="rtl"] {
+  --display: var(--body);
+  --type-page: clamp(2.25rem, 5.6vw, 6rem);
+  --type-section: clamp(2rem, 4vw, 4.5rem);
+}
+@media (max-width: 900px) {
+  :root {
+    --columns: 8;
+    --logo-width: 7rem;
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --columns: 4;
+    --logo-width: clamp(6rem, 27vw, 7rem);
+    --button-height: 3rem;
+    --type-feature: clamp(2rem, 9.5vw, 3rem);
+    --type-page: clamp(2.25rem, 10vw, 4rem);
+  }
+  :root[dir="rtl"] {
+    --type-feature: clamp(1.75rem, 7vw, 2.5rem);
+  }
+}
