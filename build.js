@@ -27,6 +27,7 @@ for (const lang of ["en", "ar"])
   for (const key of Object.keys(pages)) {
     const route = lang + "/" + (key ? key + "/" : "");
     const dir = "dist/" + route;
+    const root = key ? "../../" : "../";
     await mkdir(dir, { recursive: true });
     urls.push(site.href + route);
     let html = render(
@@ -40,7 +41,7 @@ for (const lang of ["en", "ar"])
       return (
         attr +
         '="' +
-        site.pathname +
+        root +
         path +
         slash +
         (query ? "?" + query : "") +
@@ -54,7 +55,7 @@ for (const lang of ["en", "ar"])
       );
     await writeFile(dir + "index.html", html);
   }
-await copyFile("index.html", "dist/index.html");
+await copyFile("public/entry.html", "dist/index.html");
 await writeFile(
   "dist/sitemap.xml",
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

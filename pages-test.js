@@ -5,9 +5,11 @@ import { pages } from "./view.js";
 const live = process.argv.includes("--live");
 const app = express();
 app.use(express.static("dist"));
-const server = live ? null : app.listen(3140);
+const preview = process.env.PREVIEW_URL;
+const server = live || preview ? null : app.listen(3140);
 const publicRoot = "https://globalprclub.com/";
-const root = live ? publicRoot : "http://localhost:3140/";
+const root = live ? publicRoot : preview || "http://localhost:3140/";
+const entry = !live && process.env.PREVIEW_ENTRY || root;
 const browser = await chromium.launch({
   executablePath: process.env.BROWSER_PATH,
 });
@@ -27,7 +29,7 @@ try {
         if (r.status() >= 400) errors.push([r.url(), r.status()]);
       });
       page.on("requestfailed", (r) => errors.push([r.url(), r.failure()]));
-      await page.goto(root);
+      await page.goto(entry);
       await page.waitForURL(root + "en/");
       await page.evaluate(() => document.fonts.ready);
       const routes = new Set(
@@ -98,7 +100,7 @@ try {
           await page.evaluate(() => document.fonts.ready);
         }
       }
-      await page.goto(root);
+      await page.goto(entry);
       await page.waitForURL(root + "ar/");
       await page.evaluate(() => document.fonts.ready);
       await page.locator(".langs a[lang=en]").click();

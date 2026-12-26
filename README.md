@@ -1,6 +1,8 @@
 # GLOBAL PR CLUB
 
-The root `index.html` selects a language on GitHub Pages. Edit page markup in `view.js`, bilingual copy in `content.js`, and styles in `public/style.css`. Run `node build.js` to generate the 18 HTML pages under `dist`. Preview via HTTP under / or run the Express app with `npm start`.
+Run `node build.js` after checkout and after editing source files. Then open the repository's `index.html` with Live Server or serve `dist` directly. Both launch the same 18 generated pages. The build copies `public/entry.html` to `dist/index.html` for language selection. Use `npm start` for the Express app with working submissions.
+
+Edit page markup in `view.js`, bilingual copy in `content.js`, and styles in `public/style.css`.
 
 ## GitHub Pages
 
